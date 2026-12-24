@@ -1,0 +1,33 @@
+name: OpenTofu CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
+      - run: tofu fmt -check -recursive
+
+  validate-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module: [aws-service, azure-service, gcp-service]
+    defaults:
+      run:
+        working-directory: modules/${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.13.13
+      - run: tofu init -backend=false
+      - run: tofu validate
+      - run: tofu test
