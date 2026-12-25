@@ -56,6 +56,16 @@ run "defaults_to_zurich_and_applies_prod_guardrails" {
     condition     = output.effective_tags["managed_by"] == "opentofu" && output.effective_tags["environment"] == "prod"
     error_message = "Mandatory governance tags must be merged."
   }
+
+  assert {
+    condition     = aws_appautoscaling_target.app.min_capacity == 1 && aws_appautoscaling_target.app.max_capacity == 4
+    error_message = "Autoscaling target must mirror min_instances and max_instances."
+  }
+
+  assert {
+    condition     = aws_appautoscaling_policy.cpu.target_tracking_scaling_policy_configuration[0].target_value == 70
+    error_message = "CPU target tracking policy should default to 70%."
+  }
 }
 
 run "rejects_invalid_environment" {

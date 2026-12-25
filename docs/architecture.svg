@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="multi-cloud-landing-zone architecture showing shared contract and OIDC bootstrap feeding three provider-idiomatic Swiss-region modules for AWS, Azure, and GCP">
+  <rect width="900" height="320" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0f172a">multi-cloud-landing-zone v0.2.0</text>
+  <text x="295" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" fill="#64748b">Shared contract · Swiss residency · Keyless OIDC · Mocked tofu test</text>
+
+  <!-- Top contract banner -->
+  <rect x="32" y="58" width="836" height="44" rx="6" fill="#0f172a"/>
+  <text x="450" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Shared Operational Contract (docs/contract.md): name_prefix · environment · min/max scaling · secret_names · tags · Swiss regions</text>
+
+  <!-- AWS Card -->
+  <rect x="32" y="122" width="264" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="32" y="122" width="264" height="6" rx="3" fill="#d97706"/>
+  <text x="48" y="150" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">AWS · eu-central-2 (Zurich)</text>
+  <text x="48" y="174" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">ECS Fargate (private subnets)</text>
+  <text x="48" y="194" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">App Autoscaling (CPU 70%)</text>
+  <text x="48" y="214" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Secrets Manager shells + IAM</text>
+  <text x="48" y="234" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">CloudWatch (90d in prod)</text>
+  <rect x="48" y="250" width="232" height="26" rx="4" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="58" y="267" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#92400e">bootstrap/aws: S3 + GitHub OIDC</text>
+
+  <!-- Azure Card -->
+  <rect x="318" y="122" width="264" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="318" y="122" width="264" height="6" rx="3" fill="#2563eb"/>
+  <text x="334" y="150" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Azure · switzerlandnorth</text>
+  <text x="334" y="174" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Container Apps (internal ingress)</text>
+  <text x="334" y="194" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Min/max replicas + VNet subnet</text>
+  <text x="334" y="214" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Key Vault RBAC (prod purge lock)</text>
+  <text x="334" y="234" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Log Analytics (90d in prod)</text>
+  <rect x="334" y="250" width="232" height="26" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="344" y="267" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#1e40af">bootstrap/azure: Blob + Fed. ID</text>
+
+  <!-- GCP Card -->
+  <rect x="604" y="122" width="264" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="604" y="122" width="264" height="6" rx="3" fill="#059669"/>
+  <text x="620" y="150" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">GCP · europe-west6 (Zurich)</text>
+  <text x="620" y="174" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Cloud Run v2 (internal LB)</text>
+  <text x="620" y="194" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Min/max instances + VPC Access</text>
+  <text x="620" y="214" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Secret Manager (pinned Zurich)</text>
+  <text x="620" y="234" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#334155">Dedicated SA (per-secret IAM)</text>
+  <rect x="620" y="250" width="232" height="26" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="630" y="267" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#065f46">bootstrap/gcp: GCS + WIF Pool</text>
+</svg>

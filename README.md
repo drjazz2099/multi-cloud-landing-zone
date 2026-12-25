@@ -2,7 +2,9 @@
 
 [![OpenTofu CI](https://github.com/drjazz2099/multi-cloud-landing-zone/actions/workflows/ci.yml/badge.svg)](https://github.com/drjazz2099/multi-cloud-landing-zone/actions/workflows/ci.yml)
 
-Opinionated **OpenTofu / Terraform** baseline for deploying one containerised service cleanly across **AWS**, **Azure**, and **GCP**, with Swiss data-residency defaults (Zurich) and mocked `tofu test` guardrails requiring zero cloud credentials.
+Opinionated **OpenTofu / Terraform** baseline for deploying one containerised service cleanly across **AWS**, **Azure**, and **GCP**, with Swiss data-residency defaults (Zurich), keyless GitHub Actions OIDC + remote state bootstrap templates, `tflint` / `trivy` CI, and mocked `tofu test` guardrails requiring zero cloud credentials.
+
+![multi-cloud-landing-zone architecture overview](docs/architecture.svg)
 
 ## Why Separate Modules (Not One Giant Abstraction)?
 
@@ -12,7 +14,7 @@ This repo shares **one operational contract** ([`docs/contract.md`](docs/contrac
 
 | Module | Compute | Secrets | Identity | Default Region |
 | --- | --- | --- | --- | --- |
-| [`modules/aws-service`](modules/aws-service) | ECS Fargate (private subnets, circuit breaker rollback) | Secrets Manager shells | Dedicated execution + task IAM roles | `eu-central-2` (Zurich) |
+| [`modules/aws-service`](modules/aws-service) | ECS Fargate (private subnets, CPU autoscaling, circuit breaker rollback) | Secrets Manager shells | Dedicated execution + task IAM roles | `eu-central-2` (Zurich) |
 | [`modules/azure-service`](modules/azure-service) | Container Apps (delegated VNet subnet, internal ingress) | Key Vault (RBAC + purge protection in `prod`) | User-Assigned Managed Identity | `switzerlandnorth` (Zurich) |
 | [`modules/gcp-service`](modules/gcp-service) | Cloud Run v2 (internal LB ingress, VPC access) | Secret Manager (region-pinned replication) | Dedicated Service Account (per-secret IAM) | `europe-west6` (Zurich) |
 
@@ -33,6 +35,12 @@ for m in aws-service azure-service gcp-service; do
   (cd "modules/$m" && tofu init -backend=false && tofu validate && tofu test)
 done
 ```
+
+## Remote State & Keyless CI/CD Bootstrap
+Starter templates in [`bootstrap/`](bootstrap) provision encrypted, versioned state storage and keyless GitHub Actions OIDC/WIF identities (zero long-lived cloud keys):
+- [`bootstrap/aws`](bootstrap/aws): S3 state bucket + GitHub OIDC role scoped to `refs/heads/main`.
+- [`bootstrap/azure`](bootstrap/azure): Storage Account (TLS 1.2+, versioned, private) + Federated Identity Credential.
+- [`bootstrap/gcp`](bootstrap/gcp): GCS state bucket (`europe-west6`, uniform access, public access prevention) + Workload Identity Pool.
 
 ## Examples
 - [`examples/aws`](examples/aws)
